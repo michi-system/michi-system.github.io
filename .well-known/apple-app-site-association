@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["CVNH23Q2S6.jp.local.appblocker.cvnh23q2s6"],
+        "components": [
+          { "/": "/timeis/friend/", "#": "?*", "comment": "友達のリンク。中身のないアドレスでは、アプリを開かない。" },
+          { "/": "/timeis/add/", "#": "?*", "comment": "友達の追加の、短いリンク。" },
+          { "/": "/timeis/ask/", "#": "?*", "comment": "許可の頼み。" },
+          { "/": "/timeis/reply/", "#": "?*", "comment": "許可の返事。" }
+        ]
+      }
+    ]
+  }
+}

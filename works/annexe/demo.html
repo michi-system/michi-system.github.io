@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ANNEXE demo</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="demo.css">
+<script src="three.min.js" defer></script>
+<script src="demo.js" defer></script>
+</head>
+<body>
+<figure class="stage" id="stage">
+  <div class="viewport">
+  <canvas id="scene" tabindex="0" role="img" aria-label="操作できるデモ空間。白い壁のギャラリーに絵画が6点、中央の台座に立体作品が1点あります。ドラッグで見回し、床や作品をクリックで移動、矢印キーでも移動できます。作品の前ではスクロールやプラスとマイナスのキーで近づけます。「次の作品」ボタンで作品を順に巡れます。"></canvas>
+  <div class="fallback"><span>ブラウザや端末の設定（iPhoneのロックダウンモードなど）で3D表示がオフになっているため、静止画でご覧いただいています。</span></div>
+  <div class="plate" id="demo-plate" aria-hidden="true"><span>ANNEXE Nº 000</span>デモ空間　絵画 6点・立体 1点</div>
+  <section class="info" id="info" aria-live="polite" aria-label="作品の説明" hidden>
+    <button type="button" class="info-close" id="info-close" aria-label="説明を閉じる">×</button>
+    <span class="info-no" id="info-no">ANNEXE Nº 000</span>
+    <h3 id="info-title"></h3>
+    <p class="info-meta" id="info-meta"></p>
+    <p class="info-text" id="info-text"></p>
+    <button type="button" class="audio-btn" id="audio-btn" aria-pressed="false">▶ 音声解説を聞く</button>
+    <p class="audio-note" id="audio-note" hidden></p>
+    <p class="info-foot" id="info-foot">作品の購入・お問い合わせ（デモのため受け付けていません）</p>
+  </section>
+  <section class="a11y" id="a11y" aria-label="表示と支援" hidden>
+    <button type="button" class="info-close" id="a11y-close" aria-label="表示と支援を閉じる">×</button>
+    <h3>表示と支援</h3>
+    <label class="opt"><input type="checkbox" id="opt-instant"><span>瞬間移動<small>移動を一瞬にして、3D酔いを防ぎます</small></span></label>
+    <label class="opt"><input type="checkbox" id="opt-light"><span>軽量モード<small>古い端末や遅い回線向けに、画質を下げます</small></span></label>
+    <label class="opt"><input type="checkbox" id="opt-large"><span>文字を大きく</span></label>
+    <label class="opt"><input type="checkbox" id="opt-contrast"><span>高コントラスト</span></label>
+    <p class="keys">キーボード：Tabで移動、Enterで次の作品、矢印キーで歩く・動かす、＋／−で拡大、Iで説明、Escで戻る</p>
+  </section>
+  <p class="caption" id="caption" aria-hidden="true" hidden></p>
+  <span class="hires" id="hires" hidden>高精細画像</span>
+  <p class="hint" id="demo-hint"><span class="fine-ptr">ドラッグで見回す／クリックで移動／矢印キー対応</span><span class="touch">横にスワイプで見回す／タップで移動</span></p>
+  </div>
+  <div class="hud">
+    <div class="seg" id="eye-seg" role="group" aria-label="目線の高さ">
+      <button type="button" id="eye-stand" aria-pressed="true"><span class="long">立った目線</span><span class="short">立った</span><span class="num">160cm</span></button>
+      <button type="button" id="eye-chair" aria-pressed="false"><span class="long">車椅子の目線</span><span class="short">車椅子</span><span class="num">115cm</span></button>
+    </div>
+    <div class="focus-ctl" id="focus-ctl" role="group" aria-label="作品の見方" hidden>
+      <button type="button" class="z" id="zoom-out" aria-label="離れる方向に">−</button>
+      <button type="button" class="z" id="zoom-in" aria-label="近づく">＋</button>
+      <button type="button" id="tilt-toggle" aria-pressed="false" title="ドラッグで角度を変える（右ドラッグでも可）">角度</button>
+      <button type="button" id="face" title="正面から見る">正面</button>
+      <button type="button" id="info-toggle" aria-expanded="false">説明</button>
+      <button type="button" id="leave">離れる</button>
+    </div>
+    <button type="button" class="pill-btn a11y-btn" id="a11y-btn" aria-expanded="false" aria-controls="a11y">表示と支援</button>
+    <div class="tour" role="group" aria-label="作品を順に巡る">
+      <button type="button" id="prev-stop" aria-label="前の作品へ">←</button>
+      <span class="stop" id="stop-label" aria-live="polite">作品を巡る</span>
+      <button type="button" id="next-stop" aria-label="次の作品へ">次の作品 →</button>
+    </div>
+  </div>
+</figure>
+</body>
+</html>

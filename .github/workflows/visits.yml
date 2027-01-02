@@ -1,0 +1,35 @@
+# 最下部の棒グラフの数字を3時間ごとに取り、visits ブランチの visits.json に置く。
+# main には書かない。visits ブランチは毎回1コミットで作り直す。
+name: visits
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: visits
+jobs:
+  visits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 訪問数を取る
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python3 .github/visits.py > "$RUNNER_TEMP/visits.json"
+      - name: visits ブランチに置く
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -q --orphan visits
+          git rm -rfq .
+          cp "$RUNNER_TEMP/visits.json" .
+          git add visits.json
+          git commit -qm '訪問数を更新'
+          git push -qf origin visits
+      - name: 更新のない日が続いても、定期実行が止まらないようにする
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable visits.yml -R "$GITHUB_REPOSITORY"
